@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌾 GrainElite - Premium Aata Chakki & Sarso Perai</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 50px 20px 30px;
+            color: white;
+            position: relative;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(90deg, #e94560, #ff6b6b, #feca57);
+            border-radius: 2px;
+        }
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        header h1 span {
+            color: #feca57;
+        }
+        header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* Contact Bar */
+        .contact-bar {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 20px 0 40px;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-size: 1.1rem;
+            padding: 8px 20px;
+            border-radius: 25px;
+            background: rgba(233, 69, 96, 0.3);
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .contact-item:hover {
+            background: rgba(233, 69, 96, 0.6);
+            transform: translateY(-2px);
+        }
+        .contact-item i {
+            font-size: 1.2rem;
+        }
+
+        /* Location Card */
+        .location-card {
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 800px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 15px 40px rgba(233, 69, 96, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .location-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: rotate 20s linear infinite;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .location-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        .location-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+        .location-card i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .service-card {
+            background: white;
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #e94560, #feca57);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .card-title i {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #e94560, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .card-title h2 {
+            font-size: 1.8rem;
+            color: #1a1a2e;
+            font-weight: 700;
+        }
+
+        /* Three Dots Menu */
+        .three-dots {
+            position: relative;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 50%;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+        .three-dots:hover {
+            background: #e94560;
+        }
+        .three-dots:hover i {
+            color: white;
+        }
+        .three-dots i {
+            font-size: 1.4rem;
+            color: #666;
+            transition: color 0.3s;
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 45px;
+            right: 0;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            min-width: 260px;
+            display: none;
+            z-index: 100;
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+        .dropdown-menu.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-15px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        .dropdown-menu a:hover {
+            background: linear-gradient(90deg, #e94560, #ff6b6b);
+            color: white;
+        }
+        .dropdown-menu a i {
+            font-size: 1.1rem;
+            width: 22px;
+            text-align: center;
+            -webkit-text-fill-color: inherit;
+        }
+        .dropdown-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ddd, transparent);
+            margin: 5px 0;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #444;
+        }
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+        .features-list li i {
+            color: #e94560;
+            font-size: 1.2rem;
+            min-width: 24px;
+        }
+        .price-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 20px rgba(233, 69, 96, 0.4);
+        }
+
+        /* Stats */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.15);
+        }
+        .stat-card i {
+            font-size: 2.5rem;
+            color: #feca57;
+            margin-bottom: 15px;
+        }
+        .stat-card h3 {
+            font-size: 2.2rem;
+            color: white;
+            font-weight: 700;
+        }
+        .stat-card p {
+            color: rgba(255,255,255,0.8);
+            margin-top: 8px;
+            font-size: 1rem;
+        }
+
+        /* Working Hours */
+        .working-hours {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            margin-top: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .working-hours h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            color: #1a1a2e;
+            font-weight: 700;
+        }
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .hours-table th {
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            color: white;
+            padding: 16px;
+            font-weight: 600;
+        }
+        .hours-table td {
+            padding: 16px;
+            text-align: center;
+            border-bottom: 1px solid #f0f0f0;
+            font-weight: 500;
+        }
+        .hours-table tr:hover {
+            background: #f8f9fa;
+        }
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .badge-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Gallery */
+        .gallery-section {
+            margin-top: 50px;
+        }
+        .gallery-section h2 {
+            text-align: center;
+            color: white;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .gallery-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.4s;
+        }
+        .gallery-item:hover {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .gallery-item p {
+            padding: 18px;
+            text-align: center;
+            font-weight: 600;
+            color: #1a1a2e;
+            font-size: 1.1rem;
+        }
+
+        /* Reviews */
+        .reviews-section {
+            margin-top: 50px;
+        }
+        .reviews-section h2 {
+            text-align: center;
+            color: white;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        .review-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+        .review-card:hover {
+            transform: translateY(-5px);
+        }
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+        .review-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e94560, #feca57);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .review-stars {
+            color: #feca57;
+            margin-top: 5px;
+            font-size: 0.9rem;
+        }
+        .review-text {
+            color: #555;
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        /* Booking Form */
+        .booking-section {
+            background: white;
+            border-radius: 25px;
+            padding: 45px;
+            margin-top: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .booking-section h2 {
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 2.2rem;
+            color: #1a1a2e;
+            font-weight: 700;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #555;
+            font-size: 0.95rem;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #e94560;
+            box-shadow: 0 0 0 4px rgba(233, 69, 96, 0.1);
+        }
+        .btn-submit {
+            grid-column: 1 / -1;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 8px 25px rgba(233, 69, 96, 0.4);
+        }
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(233, 69, 96, 0.5);
+        }
+
+        /* Social Connect Section */
+        .social-connect {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            margin-top: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        .social-connect h2 {
+            font-size: 2.2rem;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .social-connect p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        .social-links-big {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .social-link-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 25px 35px;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.4s;
+            min-width: 160px;
+            border: 2px solid #eee;
+        }
+        .social-link-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        .social-link-card i {
+            font-size: 3rem;
+            margin-bottom: 5px;
+        }
+        .social-link-card span {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .social-link-card small {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .social-instagram {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            color: white;
+            border: none;
+        }
+        .social-instagram:hover {
+            box-shadow: 0 15px 40px rgba(225, 48, 108, 0.4);
+        }
+
+        .social-facebook {
+            background: linear-gradient(135deg, #1877f2, #4267B2);
+            color: white;
+            border: none;
+        }
+        .social-facebook:hover {
+            box-shadow: 0 15px 40px rgba(24, 119, 242, 0.4);
+        }
+
+        .social-youtube {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white;
+            border: none;
+        }
+        .social-youtube:hover {
+            box-shadow: 0 15px 40px rgba(255, 0, 0, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            color: white;
+            margin-top: 50px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 25px;
+            margin-bottom: 20px;
+        }
+        footer h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        footer h2 span {
+            color: #feca57;
+        }
+        footer .address-box {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 700px;
+            margin: 20px auto;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        footer .address-box p {
+            line-height: 2;
+            font-size: 1.1rem;
+        }
+        footer .social-links {
+            margin: 25px 0;
+        }
+        footer .social-links a {
+            color: white;
+            font-size: 1.8rem;
+            margin: 0 18px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        footer .social-links a:hover {
+            transform: translateY(-5px) scale(1.2);
+            color: #feca57;
+        }
+        footer .phone-big {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #feca57;
+            margin: 15px 0;
+            display: inline-block;
+            padding: 10px 30px;
+            background: rgba(233, 69, 96, 0.3);
+            border-radius: 50px;
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 25px;
+            padding: 45px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: modalPop 0.4s ease;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.4);
+        }
+        @keyframes modalPop {
+            from { transform: scale(0.7) rotate(-5deg); opacity: 0; }
+            to { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        .modal-content i {
+            font-size: 4.5rem;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+        .modal-content h2 {
+            margin-bottom: 15px;
+            color: #1a1a2e;
+            font-size: 1.8rem;
+        }
+        .modal-content p {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        .btn-close {
+            padding: 14px 35px;
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+        .btn-close:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(233, 69, 96, 0.4);
+        }
+
+        /* Floating WhatsApp */
+        .float-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 25px rgba(37, 211, 102, 0.5);
+            cursor: pointer;
+            z-index: 999;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        .float-whatsapp:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 8px 35px rgba(37, 211, 102, 0.7);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-anim {
+            animation: float 3s ease infinite;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .contact-bar { gap: 15px; }
+            .contact-item { font-size: 0.9rem; padding: 6px 15px; }
+            .location-card { padding: 20px; }
+            .location-card p { font-size: 0.95rem; }
+            .social-links-big { gap: 15px; }
+            .social-link-card { padding: 20px 25px; min-width: 140px; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌾 <span>Grain</span>Elite</h1>
+            <p>प्रीमियम आटा चक्की और सरसों की पेराई - शुद्धता की गारंटी</p>
+        </header>
+
+        <!-- Contact Bar -->
+        <div class="contact-bar">
+            <a href="tel:+918932833517" class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>8932833517</span>
+            </a>
+            <a href="https://wa.me/918932833517" class="contact-item" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp करें</span>
+            </a>
+            <div class="contact-item" onclick="showAlert('Email: grainelite@gmail.com')">
+                <i class="fas fa-envelope"></i>
+                <span>granelite@gmail.com</span>
+            </div>
+        </div>
+
+        <!-- Location Card -->
+        <div class="location-card">
+            <i class="fas fa-map-marker-alt float-anim"></i>
+            <h3>📍 हमारा पता</h3>
+            <p>
+                <strong>Melane Road (East Side)</strong><br>
+                In front of Srishti Global Academy<br>
+                Village – Bhanguri<br>
+                District – Sant Kabir Nagar<br>
+                Uttar Pradesh, India
+            </p>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="services-grid">
+            <!-- Aata Chakki Card -->
+            <div class="service-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fas fa-wheat-awn"></i>
+                        <h2>आटा चक्की (पिसाई)</h2>
+                    </div>
+                    <div class="three-dots" onclick="toggleDropdown('dropdown1')">
+                        <i class="fas fa-ellipsis-v"></i>
+                        <div class="dropdown-menu" id="dropdown1">
+                            <a href="#" onclick="showAlert('ऑनलाइन बुकिंग शुरू! नीचे फॉर्म भरें।')"><i class="fas fa-calendar-check"></i> ऑनलाइन बुकिंग</a>
+                            <a href="#" onclick="showAlert('होम डिलीवरी उपलब्ध! गांव Bhanguri और आस-पास के इलाकों में।')"><i class="fas fa-truck"></i> होम डिलीवरी</a>
+                            <a href="#" onclick="showAlert('बल्क ऑर्डर पर 10% छूट! 50 किलो से ज्यादा पर।')"><i class="fas fa-boxes-stacked"></i> बल्क ऑर्डर</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" onclick="showAlert('गेहूं, बाजरा, जौ, मक्का, चना, सोयाबीन - सभी प्रकार का आटा उपलब्ध!')"><i class="fas fa-list"></i> उपलब्ध अनाज</a>
+                            <a href="#" onclick="showAlert('प्रति किलो ₹1.5 - सबसे सस्ता दर Sant Kabir Nagar में!')"><i class="fas fa-tag"></i> रेट लिस्ट</a>
+                            <a href="#" onclick="showAlert('ग्राहक सेवा: 8932833517\nसंपर्क करें: सुबह 6 बजे से रात 9 बजे तक')"><i class="fas fa-headset"></i> ग्राहक सहायता</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="https://wa.me/918932833517" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp करें</a>
+                            <a href="#" onclick="showAlert('GrainElite - 15 साल से Bhanguri गांव में शुद्ध और ताज़ा आटा और सरसों का तेल दे रहे हैं।')"><i class="fas fa-info-circle"></i> हमारे बारे में</a>
+                        </div>
+                    </div>
+                </div>
+                <ul class="features-list">
+                    <li><i class="fas fa-check-circle"></i> 100% शुद्ध और ताज़ा आटा</li>
+                    <li><i class="fas fa-check-circle"></i> पत्थर की चक्की (पारंपरिक स्वाद)</li>
+                    <li><i class="fas fa-check-circle"></i> गेहूं, बाजरा, जौ, मक्का - सभी प्रकार</li>
+                    <li><i class="fas fa-check-circle"></i> तुरंत पिसाई सुविधा</li>
+                    <li><i class="fas fa-check-circle"></i> होम डिलीवरी उपलब्ध</li>
+                    <li><i class="fas fa-check-circle"></i> बल्क ऑर्डर पर 10% छूट</li>
+                    <li><i class="fas fa-check-circle"></i> 24x7 ऑनलाइन बुकिंग</li>
+                    <li><i class="fas fa-check-circle"></i> COD और UPI पेमेंट</li>
+                </ul>
+                <div class="price-tag"><i class="fas fa-rupee-sign"></i> 1.5 / किलो</div>
+            </div>
+
+            <!-- Sarso Perai Card -->
+            <div class="service-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fas fa-seedling"></i>
+                        <h2>सरसों की पेराई</h2>
+                    </div>
+                    <div class="three-dots" onclick="toggleDropdown('dropdown2')">
+                        <i class="fas fa-ellipsis-v"></i>
+                        <div class="dropdown-menu" id="dropdown2">
+                            <a href="#" onclick="showAlert('ऑनलाइन बुकिंग शुरू! नीचे फॉर्म भरें।')"><i class="fas fa-calendar-check"></i> ऑनलाइन बुकिंग</a>
+                            <a href="#" onclick="showAlert('ताज़ा सरसों का तेल - कोल्ड प्रेस तकनीक से!')"><i class="fas fa-droplet"></i> तेल की गुणवत्ता</a>
+                            <a href="#" onclick="showAlert('सरसों की खली भी उपलब्ध! पशुओं के लिए बेहतरीन।')"><i class="fas fa-leaf"></i> सरसों की खली</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" onclick="showAlert('कच्ची घानी और कोल्ड प्रेस दोनों तरीके से तेल निकाला जाता है!')"><i class="fas fa-industry"></i> पेराई का तरीका</a>
+                            <a href="#" onclick="showAlert('प्रति किलो ₹5 - बेहतरीन दर!')"><i class="fas fa-tag"></i> रेट लिस्ट</a>
+                            <a href="#" onclick="showAlert('ग्राहक सेवा: 8932833517\nसंपर्क करें: सुबह 6 बजे से रात 9 बजे तक')"><i class="fas fa-headset"></i> ग्राहक सहायता</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="https://wa.me/918932833517" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp करें</a>
+                            <a href="#" onclick="showAlert('GrainElite - 15 साल से Bhanguri गांव में शुद्ध सरसों का तेल दे रहे हैं।')"><i class="fas fa-info-circle"></i> हमारे बारे में</a>
+                        </div>
+                    </div>
+                </div>
+                <ul class="features-list">
+                    <li><i class="fas fa-check-circle"></i> 100% शुद्ध सरसों का तेल</li>
+                    <li><i class="fas fa-check-circle"></i> कच्ची घानी पद्धति</li>
+                    <li><i class="fas fa-check-circle"></i> कोल्ड प्रेस तकनीक</li>
+                    <li><i class="fas fa-check-circle"></i> कोई मिलावट नहीं</li>
+                    <li><i class="fas fa-check-circle"></i> सरसों की खली भी उपलब्ध</li>
+                    <li><i class="fas fa-check-circle"></i> पैकिंग सुविधा उपलब्ध</li>
+                    <li><i class="fas fa-check-circle"></i> थोक और फुटकर दोनों</li>
+                    <li><i class="fas fa-check-circle"></i> COD और UPI पेमेंट</li>
+                </ul>
+                <div class="price-tag"><i class="fas fa-rupee-sign"></i> 5 / किलो</div>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <h3>5000+</h3>
+                <p>खुश ग्राहक</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-award"></i>
+                <h3>15+</h3>
+                <p>साल का अनुभव</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-clock"></i>
+                <h3>24/7</h3>
+                <p>सेवा उपलब्ध</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-star"></i>
+                <h3>4.9</h3>
+                <p>ग्राहक रेटिंग</p>
+            </div>
+        </div>
+
+        <!-- Working Hours - ALL DAYS OPEN -->
+        <div class="working-hours">
+            <h2><i class="fas fa-clock"></i> कार्य समय - <span style="color:#e94560;">हर दिन खुला!</span></h2>
+            <table class="hours-table">
+                <tr>
+                    <th>दिन</th>
+                    <th>सुबह</th>
+                    <th>शाम</th>
+                    <th>स्थिति</th>
+                </tr>
+                <tr>
+                    <td><strong>सोमवार</strong></td>
+                    <td>6:00 AM - 12:00 PM</td>
+                    <td>4:00 PM - 9:00 PM</td>
+                    <td><span class="badge badge-success">खुला</span></td>
+                </tr>
+                <tr>
+                    <td><strong>मंगलवार</strong></td>
+                    <td>6:00 AM - 12:00 PM</td>
+                    <td>4:00 PM - 9:00 PM</td>
+                    <td><span class="badge badge-success">खुला</span></td>
+                </tr>
+                <tr>
+                    <td><strong>बुधवार</strong></td>
+                    <td>6:00 AM - 12:00 PM</td>
+                    <td>4:00 PM - 9:00 PM</td>
+                    <td><span class="badge badge-success">खुला</span></td>
+                </tr>
+                <tr>
+                    <td><strong>गुरुवार</strong></td>
+                    <td>6:00 AM - 12:00 PM</td>
+                    <td>4:00 PM - 9:00 PM</td>
+                    <td><span class="badge badge-success">खुला</span></td>
+                </tr>
+                <tr>
+                    <td><strong>शुक्रवार</strong></td>
+                    <td>6:00 AM - 12:00 PM</td>
+                    <td>4:00 PM - 9:00 PM</td>
+                    <td><span class="badge badge-success">खुला</span></td>
+                </tr>
+                <tr>
+                    <td><strong>शनिवार</strong></td>
+                    <td>6:00 AM - 12:00 PM</td>
+                    <td>4:00 PM - 9:00 PM</td>
+                    <td><span class="badge badge-success">खुला</span></td>
+                </tr>
+                <tr>
+                    <td><strong>रविवार</strong></td>
+                    <td>6:00 AM - 12:00 PM</td>
+                    <td>4:00 PM - 9:00 PM</td>
+                    <td><span class="badge badge-success">खुला</span></td>
+                </tr>
+            </table>
+            <p style="text-align:center; margin-top:20px; color:#e94560; font-weight:600; font-size:1.1rem;">
+                <i class="fas fa-calendar-check"></i> 365 दिन - कोई छुट्टी नहीं!
+            </p>
+        </div>
+
+        <!-- Gallery -->
+        <div class="gallery-section">
+            <h2><i class="fas fa-images"></i> हमारी गैलरी</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400" alt="Aata Chakki">
+                    <p>🌾 पारंपरिक आटा चक्की</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1626202158822-1c5e9c2e3b7f?w=400" alt="Fresh Flour">
+                    <p>✨ ताज़ा पिसा आटा</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400" alt="Mustard Oil">
+                    <p>🫒 शुद्ध सरसों का तेल</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1603569283847-aa295f0d016a?w=400" alt="Mustard Seeds">
+                    <p>🌱 सरसों के बीज</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="reviews-section">
+            <h2><i class="fas fa-comments"></i> ग्राहक समीक्षा</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">R</div>
+                        <div>
+                            <strong>रामेश्वर प्रसाद</strong>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"बहुत ही शुद्ध आटा मिलता है। पत्थर की चक्की का स्वाद अलग ही है। हर महीने GrainElite से ही लेता हूं।"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">S</div>
+                        <div>
+                            <strong>सीता देवी</strong>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"सरसों का तेल बहुत अच्छा है। कोई मिलावट नहीं। Bhanguri गांव में सबसे बेहतरीन तेल GrainElite में मिलता है।"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">M</div>
+                        <div>
+                            <strong>मोहन लाल</strong>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">"सेवा बहुत अच्छी है। स्टाफ बहुत सहयोगी है। Melane Road पर आसानी से मिल जाता है।"</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Social Media Connect Section -->
+        <div class="social-connect">
+            <h2><i class="fas fa-share-alt"></i> हमें फॉलो करें</h2>
+            <p>अपडेट, ऑफर्स और नई जानकारी के लिए हमारे सोशल मीडिया से जुड़ें</p>
+            <div class="social-links-big">
+                <a href="#" class="social-link-card social-instagram" onclick="showAlert('Instagram: @granelite\nLink: https://instagram.com/grainelite')">
+                    <i class="fab fa-instagram"></i>
+                    <span>Instagram</span>
+                    <small>@granelite</small>
+                </a>
+                <a href="#" class="social-link-card social-facebook" onclick="showAlert('Facebook: GrainElite\nLink: https://facebook.com/grainelite')">
+                    <i class="fab fa-facebook-f"></i>
+                    <span>Facebook</span>
+                    <small>GrainElite</small>
+                </a>
+                <a href="#" class="social-link-card social-youtube" onclick="showAlert('YouTube: GrainElite\nLink: https://youtube.com/@granelite')">
+                    <i class="fab fa-youtube"></i>
+                    <span>YouTube</span>
+                    <small>@granelite</small>
+                </a>
+            </div>
+        </div>
+
+        <!-- Booking Form -->
+        <div class="booking-section">
+            <h2><i class="fas fa-calendar-plus"></i> ऑनलाइन बुकिंग</h2>
+            <form onsubmit="handleBooking(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> आपका नाम</label>
+                        <input type="text" placeholder="अपना नाम दर्ज करें" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> मोबाइल नंबर</label>
+                        <input type="tel" placeholder="मोबाइल नंबर दर्ज करें" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-briefcase"></i> सेवा चुनें</label>
+                        <select required>
+                            <option value="">सेवा चुनें</option>
+                            <option value="aata">🌾 आटा पिसाई (₹1.5/kg)</option>
+                            <option value="sarso">🫒 सरसों पेराई (₹5/kg)</option>
+                            <option value="both">🌾+🫒 दोनों</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-weight-hanging"></i> मात्रा (किलो)</label>
+                        <input type="number" placeholder="किलो में मात्रा" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar"></i> तारीख</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-clock"></i> समय</label>
+                        <input type="time" required>
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label><i class="fas fa-map-marker-alt"></i> पता</label>
+                        <textarea rows="3" placeholder="अपना पता दर्ज करें" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> बुकिंग करें
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <h2>🌾 <span>Grain</span>Elite</h2>
+            <div class="phone-big">
+                <i class="fas fa-phone"></i> 8932833517
+            </div>
+            <div class="address-box">
+                <p>
+                    <strong>📍 Melane Road (East Side)</strong><br>
+                    In front of Srishti Global Academy<br>
+                    Village – Bhanguri<br>
+                    District – Sant Kabir Nagar<br>
+                    Uttar Pradesh, India
+                </p>
+            </div>
+            <div class="social-links">
+                <a href="#" onclick="showAlert('Instagram: @granelite')"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/918932833517" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" onclick="showAlert('Facebook: GrainElite')"><i class="fab fa-facebook"></i></a>
+                <a href="#" onclick="showAlert('YouTube: @granelite')"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>© 2024 GrainElite - सभी अधिकार सुरक्षित</p>
+            <p style="margin-top:10px; font-size:0.9rem; opacity:0.7;">365 दिन खुला | Bhanguri, Sant Kabir Nagar, Uttar Pradesh</p>
+        </footer>
+    </div>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/918932833517" class="float-whatsapp" target="_blank" title="WhatsApp पर मैसेज करें">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <i class="fas fa-check-circle"></i>
+            <h2>बुकिंग सफल!</h2>
+            <p>आपकी बुकिंग सफलतापूर्वक हो गई है।<br>GrainElite टीम जल्द ही आपसे संपर्क करेगी।<br><br>📞 8932833517</p>
+            <button class="btn-close" onclick="closeModal()">ठीक है</button>
+        </div>
+    </div>
+
+    <!-- Alert Modal -->
+    <div class="modal" id="alertModal">
+        <div class="modal-content">
+            <i class="fas fa-info-circle" style="color: #e94560;"></i>
+            <h2>जानकारी</h2>
+            <p id="alertMessage"></p>
+            <button class="btn-close" onclick="closeAlertModal()">ठीक है</button>
+        </div>
+    </div>
+
+    <script>
+        function toggleDropdown(id) {
+            const dropdown = document.getElementById(id);
+            const allDropdowns = document.querySelectorAll('.dropdown-menu');
+            allDropdowns.forEach(d => {
+                if (d.id !== id) d.classList.remove('active');
+            });
+            dropdown.classList.toggle('active');
+        }
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.three-dots')) {
+                document.querySelectorAll('.dropdown-menu').forEach(d => {
+                    d.classList.remove('active');
+                });
+            }
+        });
+
+        function handleBooking(e) {
+            e.preventDefault();
+            document.getElementById('successModal').classList.add('active');
+            e.target.reset();
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+
+        function showAlert(message) {
+            document.getElementById('alertMessage').textContent = message;
+            document.getElementById('alertModal').classList.add('active');
+        }
+
+        function closeAlertModal() {
+            document.getElementById('alertModal').classList.remove('active');
+        }
+
+        document.querySelector('input[type="date"]').min = new Date().toISOString().split('T')[0];
+    </script>
+</body>
+</html>
